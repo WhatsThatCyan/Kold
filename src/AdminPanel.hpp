@@ -21,19 +21,16 @@ protected:
     bool m_showHitboxes = false;
     bool m_showFPS = true;
 
-    // Category content nodes
     CCNode* m_playerContent = nullptr;
     CCNode* m_levelContent = nullptr;
     CCNode* m_visualContent = nullptr;
     CCNode* m_miscContent = nullptr;
-    CCNode* m_currentContent = nullptr;
 
     bool init() override;
     void setupUI();
     void createCategoryButtons(CCNode* parent);
     void switchCategory(int category);
 
-    // Drag handling
     bool ccTouchBegan(CCTouch* touch, CCEvent* event) override;
     void ccTouchMoved(CCTouch* touch, CCEvent* event) override;
     void ccTouchEnded(CCTouch* touch, CCEvent* event) override;
@@ -41,6 +38,7 @@ protected:
     void onClose(CCObject*);
     void onHide(CCObject*);
     void onShowFromFloating(CCObject*);
+    void onCategory(CCObject*);
     void onToggleNoclip(CCObject*);
     void onToggleSpeed(CCObject*);
     void onToggleHitboxes(CCObject*);
