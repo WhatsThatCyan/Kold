@@ -15,12 +15,6 @@ protected:
     CCPoint m_dragOffset;
     CCPoint m_floatingDragOffset;
 
-    bool m_noclip = false;
-    bool m_speedhack = false;
-    float m_speedValue = 1.0f;
-    bool m_showHitboxes = false;
-    bool m_showFPS = true;
-
     CCNode* m_playerContent = nullptr;
     CCNode* m_levelContent = nullptr;
     CCNode* m_visualContent = nullptr;
