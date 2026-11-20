@@ -1,5 +1,5 @@
 {
-    "geode": "v4.0.0-alpha.1",
+    "geode": "v5.0.0",
     "gd": {
         "win": "2.2074",
         "android": "2.2074",
@@ -13,7 +13,7 @@
     "description": "A powerful, draggable & hideable admin panel for Geometry Dash with a floating K button.",
     "repository": "https://github.com/WhatsThatCyan/Kold",
     "issues": "https://github.com/WhatsThatCyan/Kold/issues",
-    "tags": ["utility", "cheat", "interface", "online"],
+    "tags": ["utility", "cheat", "interface"],
     "links": {
         "source": "https://github.com/WhatsThatCyan/Kold"
     },
