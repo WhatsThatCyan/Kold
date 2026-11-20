@@ -1,7 +1,6 @@
 #include "AdminPanel.hpp"
 #include <Geode/binding/PlayLayer.hpp>
 #include <Geode/binding/GameManager.hpp>
-#include <Geode/binding/LevelEditorLayer.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 
 static AdminPanel* s_instance = nullptr;
@@ -201,7 +200,7 @@ void AdminPanel::setupUI() {
     m_floatingButton->addChild(kLabel);
 
     auto kBtn = CCMenuItemSpriteExtra::create(
-        CCNode::create(), // invisible hit area, we handle touch ourselves mostly
+        CCNode::create(),
         this,
         menu_selector(AdminPanel::onShowFromFloating)
     );
@@ -215,65 +214,29 @@ void AdminPanel::setupUI() {
 }
 
 void AdminPanel::createCategoryButtons(CCNode* parent) {
-    auto makeCatBtn = [&](const char* text, int cat, float x) {
-        auto spr = ButtonSprite::create(text, "bigFont.fnt", "GJ_button_04.png", 0.5f);
-        auto btn = CCMenuItemSpriteExtra::create(spr, this, [this, cat](CCObject*) {
-            this->switchCategory(cat);
-        });
-        btn->setPosition({x, 225.f});
-        return btn;
-    };
-
     auto menu = CCMenu::create();
     menu->setPosition({0, 0});
 
-    // Using lambdas is a bit awkward with CCMenuItem, so simpler approach:
-    auto playerBtn = CCMenuItemSpriteExtra::create(
-        ButtonSprite::create("Player", "bigFont.fnt", "GJ_button_04.png", 0.45f),
-        this, menu_selector(AdminPanel::onClose) // temporary, we override
-    );
-    // Better: just use different selectors or a single handler with tags.
-
-    // Simpler implementation with tags
     auto addCat = [&](const char* name, int tag, float x) {
         auto spr = ButtonSprite::create(name, "bigFont.fnt", "GJ_button_04.png", 0.42f);
-        auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(AdminPanel::onClose));
+        auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(AdminPanel::onCategory));
         btn->setTag(tag);
         btn->setPosition({x, 225.f});
-        // We'll handle category switch differently
         menu->addChild(btn);
     };
 
-    // Actually let's make proper category switchers
-    auto pBtn = CCMenuItemSpriteExtra::create(
-        ButtonSprite::create("Player", "bigFont.fnt", "GJ_button_04.png", 0.42f),
-        this, [this](auto) { switchCategory(0); }
-    );
-    pBtn->setPosition({55.f, 225.f});
+    addCat("Player", 0, 55.f);
+    addCat("Level", 1, 130.f);
+    addCat("Visual", 2, 205.f);
+    addCat("Misc", 3, 280.f);
 
-    auto lBtn = CCMenuItemSpriteExtra::create(
-        ButtonSprite::create("Level", "bigFont.fnt", "GJ_button_04.png", 0.42f),
-        this, [this](auto) { switchCategory(1); }
-    );
-    lBtn->setPosition({130.f, 225.f});
-
-    auto vBtn = CCMenuItemSpriteExtra::create(
-        ButtonSprite::create("Visual", "bigFont.fnt", "GJ_button_04.png", 0.42f),
-        this, [this](auto) { switchCategory(2); }
-    );
-    vBtn->setPosition({205.f, 225.f});
-
-    auto mBtn = CCMenuItemSpriteExtra::create(
-        ButtonSprite::create("Misc", "bigFont.fnt", "GJ_button_04.png", 0.42f),
-        this, [this](auto) { switchCategory(3); }
-    );
-    mBtn->setPosition({280.f, 225.f});
-
-    menu->addChild(pBtn);
-    menu->addChild(lBtn);
-    menu->addChild(vBtn);
-    menu->addChild(mBtn);
     parent->addChild(menu);
+}
+
+void AdminPanel::onCategory(CCObject* sender) {
+    if (auto btn = typeinfo_cast<CCMenuItem*>(sender)) {
+        switchCategory(btn->getTag());
+    }
 }
 
 void AdminPanel::switchCategory(int category) {
@@ -287,11 +250,9 @@ void AdminPanel::switchCategory(int category) {
 bool AdminPanel::ccTouchBegan(CCTouch* touch, CCEvent* event) {
     auto loc = touch->getLocation();
 
-    if (m_mainPanel->isVisible()) {
-        auto panelBox = m_mainPanel->boundingBox();
-        // Convert to world
+    if (m_mainPanel && m_mainPanel->isVisible()) {
         auto worldPos = m_mainPanel->getParent()->convertToWorldSpace(m_mainPanel->getPosition());
-        CCRect worldBox = {worldPos.x, worldPos.y, panelBox.size.width, panelBox.size.height};
+        CCRect worldBox = {worldPos.x, worldPos.y, 340.f, 280.f};
 
         // Title bar area for dragging (top ~40px)
         if (loc.x >= worldBox.origin.x && loc.x <= worldBox.origin.x + worldBox.size.width &&
@@ -303,7 +264,7 @@ bool AdminPanel::ccTouchBegan(CCTouch* touch, CCEvent* event) {
         }
     }
 
-    if (m_floatingButton->isVisible()) {
+    if (m_floatingButton && m_floatingButton->isVisible()) {
         auto btnPos = m_floatingButton->getPosition();
         CCRect btnBox = {btnPos.x, btnPos.y, 50.f, 50.f};
         if (btnBox.containsPoint(loc)) {
@@ -347,41 +308,43 @@ void AdminPanel::onShowFromFloating(CCObject*) {
 }
 
 void AdminPanel::show() {
-    m_mainPanel->setVisible(true);
-    m_floatingButton->setVisible(false);
+    if (m_mainPanel) m_mainPanel->setVisible(true);
+    if (m_floatingButton) m_floatingButton->setVisible(false);
 }
 
 void AdminPanel::hide() {
-    m_mainPanel->setVisible(false);
-    m_floatingButton->setVisible(true);
+    if (m_mainPanel) m_mainPanel->setVisible(false);
+    if (m_floatingButton) m_floatingButton->setVisible(true);
 }
 
 void AdminPanel::toggle() {
-    if (m_mainPanel->isVisible()) hide();
+    if (m_mainPanel && m_mainPanel->isVisible()) hide();
     else show();
 }
 
 void AdminPanel::onToggleNoclip(CCObject*) {
     m_noclip = !m_noclip;
-    // TODO: actual noclip implementation via PlayLayer hooks
     log::info("Noclip {}", m_noclip ? "enabled" : "disabled");
+    Notification::create(m_noclip ? "Noclip ON" : "Noclip OFF", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onToggleSpeed(CCObject*) {
     m_speedhack = !m_speedhack;
     m_speedValue = m_speedhack ? 1.5f : 1.0f;
-    // TODO: apply speed via GameManager or scheduler
     log::info("Speedhack {}", m_speedhack ? "1.5x" : "1.0x");
+    Notification::create(m_speedhack ? "Speed 1.5x" : "Speed 1.0x", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onToggleHitboxes(CCObject*) {
     m_showHitboxes = !m_showHitboxes;
     log::info("Hitboxes {}", m_showHitboxes ? "shown" : "hidden");
+    Notification::create(m_showHitboxes ? "Hitboxes ON" : "Hitboxes OFF", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onToggleFPS(CCObject*) {
     m_showFPS = !m_showFPS;
     log::info("FPS display {}", m_showFPS ? "on" : "off");
+    Notification::create(m_showFPS ? "FPS ON" : "FPS OFF", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onCopyLevelID(CCObject*) {
