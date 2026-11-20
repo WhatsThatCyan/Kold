@@ -1,4 +1,5 @@
 #include "AdminPanel.hpp"
+#include "Globals.hpp"
 #include <Geode/binding/PlayLayer.hpp>
 #include <Geode/binding/GameManager.hpp>
 #include <Geode/ui/GeodeUI.hpp>
@@ -34,13 +35,11 @@ bool AdminPanel::init() {
 void AdminPanel::setupUI() {
     auto winSize = CCDirector::sharedDirector()->getWinSize();
 
-    // ========== MAIN PANEL ==========
     m_mainPanel = CCNode::create();
     m_mainPanel->setContentSize({340.f, 280.f});
     m_mainPanel->setPosition({winSize.width / 2 - 170.f, winSize.height / 2 - 140.f});
     this->addChild(m_mainPanel);
 
-    // Background
     auto bg = CCScale9Sprite::create("GJ_square01.png");
     bg->setContentSize({340.f, 280.f});
     bg->setPosition({170.f, 140.f});
@@ -48,29 +47,24 @@ void AdminPanel::setupUI() {
     bg->setColor({30, 30, 40});
     m_mainPanel->addChild(bg);
 
-    // Title bar background
     auto titleBar = CCScale9Sprite::create("GJ_square02.png");
     titleBar->setContentSize({340.f, 36.f});
     titleBar->setPosition({170.f, 262.f});
     titleBar->setColor({50, 50, 70});
     m_mainPanel->addChild(titleBar);
 
-    // Title
     m_titleLabel = CCLabelBMFont::create("Kold Admin Panel", "bigFont.fnt");
     m_titleLabel->setScale(0.45f);
     m_titleLabel->setPosition({170.f, 262.f});
     m_mainPanel->addChild(m_titleLabel);
 
-    // Close button
     auto closeBtn = CCMenuItemSpriteExtra::create(
         CCSprite::createWithSpriteFrameName("GJ_closeBtn_001.png"),
-        this,
-        menu_selector(AdminPanel::onClose)
+        this, menu_selector(AdminPanel::onClose)
     );
     closeBtn->setScale(0.6f);
     closeBtn->setPosition({320.f, 262.f});
 
-    // Hide button
     auto hideSpr = ButtonSprite::create("Hide", "goldFont.fnt", "GJ_button_01.png", 0.6f);
     auto hideBtn = CCMenuItemSpriteExtra::create(hideSpr, this, menu_selector(AdminPanel::onHide));
     hideBtn->setPosition({280.f, 262.f});
@@ -82,10 +76,8 @@ void AdminPanel::setupUI() {
     topMenu->addChild(hideBtn);
     m_mainPanel->addChild(topMenu);
 
-    // Category buttons
     createCategoryButtons(m_mainPanel);
 
-    // Content containers
     m_playerContent = CCNode::create();
     m_levelContent = CCNode::create();
     m_visualContent = CCNode::create();
@@ -96,12 +88,12 @@ void AdminPanel::setupUI() {
     m_mainPanel->addChild(m_visualContent);
     m_mainPanel->addChild(m_miscContent);
 
-    // ===== PLAYER CATEGORY =====
+    // ===== PLAYER =====
     {
         float y = 200.f;
-        auto addToggle = [&](const char* text, SEL_MenuHandler callback, bool* state) {
+        auto addToggle = [&](const char* text, SEL_MenuHandler callback, bool state) {
             auto btn = CCMenuItemToggler::createWithStandardSprites(this, callback, 0.7f);
-            btn->toggle(*state);
+            btn->toggle(state);
             btn->setPosition({50.f, y});
 
             auto label = CCLabelBMFont::create(text, "bigFont.fnt");
@@ -117,12 +109,12 @@ void AdminPanel::setupUI() {
             y -= 35.f;
         };
 
-        addToggle("Noclip", menu_selector(AdminPanel::onToggleNoclip), &m_noclip);
-        addToggle("Speedhack (1.5x)", menu_selector(AdminPanel::onToggleSpeed), &m_speedhack);
-        addToggle("Show Hitboxes", menu_selector(AdminPanel::onToggleHitboxes), &m_showHitboxes);
+        addToggle("Noclip", menu_selector(AdminPanel::onToggleNoclip), Kold::noclip);
+        addToggle("Speedhack (1.5x)", menu_selector(AdminPanel::onToggleSpeed), Kold::speedhack);
+        addToggle("Show Hitboxes", menu_selector(AdminPanel::onToggleHitboxes), Kold::showHitboxes);
     }
 
-    // ===== LEVEL CATEGORY =====
+    // ===== LEVEL =====
     {
         auto makeBtn = [&](const char* text, SEL_MenuHandler cb, float y) {
             auto spr = ButtonSprite::create(text, "bigFont.fnt", "GJ_button_01.png", 0.6f);
@@ -138,12 +130,12 @@ void AdminPanel::setupUI() {
         makeBtn("Restart Level", menu_selector(AdminPanel::onRestartLevel), 155.f);
     }
 
-    // ===== VISUAL CATEGORY =====
+    // ===== VISUAL =====
     {
         float y = 200.f;
-        auto addToggle = [&](const char* text, SEL_MenuHandler callback, bool* state) {
+        auto addToggle = [&](const char* text, SEL_MenuHandler callback, bool state) {
             auto btn = CCMenuItemToggler::createWithStandardSprites(this, callback, 0.7f);
-            btn->toggle(*state);
+            btn->toggle(state);
             btn->setPosition({50.f, y});
 
             auto label = CCLabelBMFont::create(text, "bigFont.fnt");
@@ -159,10 +151,10 @@ void AdminPanel::setupUI() {
             y -= 35.f;
         };
 
-        addToggle("Show FPS", menu_selector(AdminPanel::onToggleFPS), &m_showFPS);
+        addToggle("Show FPS", menu_selector(AdminPanel::onToggleFPS), Kold::showFPS);
     }
 
-    // ===== MISC CATEGORY =====
+    // ===== MISC =====
     {
         auto spr = ButtonSprite::create("Open Geode", "bigFont.fnt", "GJ_button_05.png", 0.6f);
         auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(AdminPanel::onOpenGeode));
@@ -179,10 +171,9 @@ void AdminPanel::setupUI() {
         m_miscContent->addChild(info);
     }
 
-    // Start on player tab
     switchCategory(0);
 
-    // ========== FLOATING K BUTTON ==========
+    // Floating K button
     m_floatingButton = CCNode::create();
     m_floatingButton->setVisible(false);
     m_floatingButton->setPosition({60.f, winSize.height - 80.f});
@@ -200,9 +191,7 @@ void AdminPanel::setupUI() {
     m_floatingButton->addChild(kLabel);
 
     auto kBtn = CCMenuItemSpriteExtra::create(
-        CCNode::create(),
-        this,
-        menu_selector(AdminPanel::onShowFromFloating)
+        CCNode::create(), this, menu_selector(AdminPanel::onShowFromFloating)
     );
     kBtn->setContentSize({50.f, 50.f});
     kBtn->setPosition({25.f, 25.f});
@@ -246,7 +235,6 @@ void AdminPanel::switchCategory(int category) {
     m_miscContent->setVisible(category == 3);
 }
 
-// ========== DRAG SUPPORT ==========
 bool AdminPanel::ccTouchBegan(CCTouch* touch, CCEvent* event) {
     auto loc = touch->getLocation();
 
@@ -254,7 +242,6 @@ bool AdminPanel::ccTouchBegan(CCTouch* touch, CCEvent* event) {
         auto worldPos = m_mainPanel->getParent()->convertToWorldSpace(m_mainPanel->getPosition());
         CCRect worldBox = {worldPos.x, worldPos.y, 340.f, 280.f};
 
-        // Title bar area for dragging (top ~40px)
         if (loc.x >= worldBox.origin.x && loc.x <= worldBox.origin.x + worldBox.size.width &&
             loc.y >= worldBox.origin.y + worldBox.size.height - 40.f &&
             loc.y <= worldBox.origin.y + worldBox.size.height) {
@@ -279,13 +266,8 @@ bool AdminPanel::ccTouchBegan(CCTouch* touch, CCEvent* event) {
 
 void AdminPanel::ccTouchMoved(CCTouch* touch, CCEvent* event) {
     auto loc = touch->getLocation();
-
-    if (m_isDragging && m_mainPanel) {
-        m_mainPanel->setPosition(loc - m_dragOffset);
-    }
-    if (m_isFloatingDragging && m_floatingButton) {
-        m_floatingButton->setPosition(loc - m_floatingDragOffset);
-    }
+    if (m_isDragging && m_mainPanel) m_mainPanel->setPosition(loc - m_dragOffset);
+    if (m_isFloatingDragging && m_floatingButton) m_floatingButton->setPosition(loc - m_floatingDragOffset);
 }
 
 void AdminPanel::ccTouchEnded(CCTouch* touch, CCEvent* event) {
@@ -293,19 +275,13 @@ void AdminPanel::ccTouchEnded(CCTouch* touch, CCEvent* event) {
     m_isFloatingDragging = false;
 }
 
-// ========== ACTIONS ==========
 void AdminPanel::onClose(CCObject*) {
     this->removeFromParent();
     s_instance = nullptr;
 }
 
-void AdminPanel::onHide(CCObject*) {
-    hide();
-}
-
-void AdminPanel::onShowFromFloating(CCObject*) {
-    show();
-}
+void AdminPanel::onHide(CCObject*) { hide(); }
+void AdminPanel::onShowFromFloating(CCObject*) { show(); }
 
 void AdminPanel::show() {
     if (m_mainPanel) m_mainPanel->setVisible(true);
@@ -322,29 +298,30 @@ void AdminPanel::toggle() {
     else show();
 }
 
+// ===== REAL TOGGLES =====
 void AdminPanel::onToggleNoclip(CCObject*) {
-    m_noclip = !m_noclip;
-    log::info("Noclip {}", m_noclip ? "enabled" : "disabled");
-    Notification::create(m_noclip ? "Noclip ON" : "Noclip OFF", NotificationIcon::Success)->show();
+    Kold::noclip = !Kold::noclip;
+    log::info("Noclip {}", Kold::noclip ? "ON" : "OFF");
+    Notification::create(Kold::noclip ? "Noclip ON" : "Noclip OFF", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onToggleSpeed(CCObject*) {
-    m_speedhack = !m_speedhack;
-    m_speedValue = m_speedhack ? 1.5f : 1.0f;
-    log::info("Speedhack {}", m_speedhack ? "1.5x" : "1.0x");
-    Notification::create(m_speedhack ? "Speed 1.5x" : "Speed 1.0x", NotificationIcon::Success)->show();
+    Kold::speedhack = !Kold::speedhack;
+    Kold::speedValue = Kold::speedhack ? 1.5f : 1.0f;
+    log::info("Speedhack {}", Kold::speedhack ? "1.5x" : "1.0x");
+    Notification::create(Kold::speedhack ? "Speed 1.5x" : "Speed Normal", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onToggleHitboxes(CCObject*) {
-    m_showHitboxes = !m_showHitboxes;
-    log::info("Hitboxes {}", m_showHitboxes ? "shown" : "hidden");
-    Notification::create(m_showHitboxes ? "Hitboxes ON" : "Hitboxes OFF", NotificationIcon::Success)->show();
+    Kold::showHitboxes = !Kold::showHitboxes;
+    log::info("Hitboxes {}", Kold::showHitboxes ? "ON" : "OFF");
+    Notification::create(Kold::showHitboxes ? "Hitboxes ON" : "Hitboxes OFF", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onToggleFPS(CCObject*) {
-    m_showFPS = !m_showFPS;
-    log::info("FPS display {}", m_showFPS ? "on" : "off");
-    Notification::create(m_showFPS ? "FPS ON" : "FPS OFF", NotificationIcon::Success)->show();
+    Kold::showFPS = !Kold::showFPS;
+    log::info("FPS {}", Kold::showFPS ? "ON" : "OFF");
+    Notification::create(Kold::showFPS ? "FPS ON" : "FPS OFF", NotificationIcon::Success)->show();
 }
 
 void AdminPanel::onCopyLevelID(CCObject*) {
