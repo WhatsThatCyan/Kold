@@ -1,0 +1,21 @@
+{
+    "geode": "v4.0.0",
+    "gd": {
+        "win": "2.2074",
+        "android": "2.2074",
+        "mac": "2.2074",
+        "ios": "2.2074"
+    },
+    "id": "whatsthatcyan.kold",
+    "name": "Kold Admin Panel",
+    "version": "v1.0.0",
+    "developer": "WhatsThatCyan",
+    "description": "A powerful, draggable & hideable admin panel for Geometry Dash with a floating K button.",
+    "tags": ["utility", "cheat", "interface"],
+    "links": {
+        "source": "https://github.com/WhatsThatCyan/Kold"
+    },
+    "dependencies": {
+        "geode.loader": ">=v4.0.0"
+    }
+}
