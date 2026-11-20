@@ -6,6 +6,7 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 project(Kold VERSION 1.0.0)
 
+# Add all source files here
 add_library(${PROJECT_NAME} SHARED
     src/main.cpp
     src/AdminPanel.cpp
@@ -19,4 +20,5 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
+# Set up the mod
 setup_geode_mod(${PROJECT_NAME})
