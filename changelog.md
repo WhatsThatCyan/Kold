@@ -1,7 +1,7 @@
 # Changelog
 
 ## v1.0.0
-- Initial release
+- Initial release for **Geode v6** + **Geometry Dash 2.2091**
 - Draggable admin panel
 - Floating draggable **K** button when hidden
 - **Noclip** (real hook on `destroyPlayer`)
