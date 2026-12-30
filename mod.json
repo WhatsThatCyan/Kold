@@ -1,5 +1,5 @@
 {
-    "geode": "v6.0.0",
+    "geode": "6.0.0",
     "gd": {
         "win": "2.2091",
         "android": "2.2091",
@@ -18,6 +18,6 @@
         "source": "https://github.com/WhatsThatCyan/Kold"
     },
     "dependencies": {
-        "geode.loader": ">=v6.0.0"
+        "geode.loader": ">=6.0.0"
     }
 }
