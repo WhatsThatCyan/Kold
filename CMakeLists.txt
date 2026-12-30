@@ -21,4 +21,4 @@ endif()
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 # Set up the mod (mark loader as external for CI builds)
-setup_geode_mod(${PROJECT_NAME} EXTERNALS geode.loader:>=6.0.0)
+setup_geode_mod(${PROJECT_NAME} EXTERNALS geode.loader:6.0.0)
