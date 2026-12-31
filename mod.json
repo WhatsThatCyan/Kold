@@ -8,15 +8,17 @@
     },
     "id": "whatsthatcyan.kold",
     "name": "Kold Admin Panel",
-    "version": "v1.0.0",
+    "version": "v1.0.1",
     "developer": "WhatsThatCyan",
     "description": "A powerful, draggable & hideable admin panel for Geometry Dash with a floating K button.",
-    "repository": "https://github.com/WhatsThatCyan/Kold",
-    "issues": "https://github.com/WhatsThatCyan/Kold/issues",
-    "tags": ["utility", "cheat", "interface"],
     "links": {
         "source": "https://github.com/WhatsThatCyan/Kold"
     },
+    "issues": {
+        "url": "https://github.com/WhatsThatCyan/Kold/issues",
+        "info": "Report bugs on the GitHub issues page."
+    },
+    "tags": ["utility", "cheat", "interface"],
     "dependencies": {
         "geode.loader": ">=6.0.0"
     }
