@@ -37,7 +37,8 @@ jobs:
           name: Build Output
           path: ${{ steps.find.outputs.path }}
 
-      - name: Create Release
+      - name: Create / update Release
+        if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0-android
@@ -46,13 +47,16 @@ jobs:
             **Kold Admin Panel** for Geometry Dash (Android / Geode 6 / GD 2.2091)
 
             ### Install
-            1. Download `whatsthatcyan.kold.geode`
+            1. Download `whatsthatcyan.kold.geode` below under **Assets**
             2. Put it in your Geode mods folder, or drag into GD with Geode
             3. Enable **Kold Admin Panel** in the Geode menu
 
             Open the panel with the cyan button on the main menu bottom bar.
+
+            Repo: https://github.com/WhatsThatCyan/Kold
           files: ${{ steps.find.outputs.path }}
           draft: false
           prerelease: false
+          make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
