@@ -2,13 +2,14 @@
 
 A clean, modern, **draggable** and **hideable** admin panel for Geometry Dash.
 
+**Geode 6** · **GD 2.2091**
+
 ## Features
 
 - Fully draggable panel (drag the title bar)
 - Hide the panel → a floating **K** button appears (also draggable)
 - Click the K button to open the panel again
-- Hotkeys: **F8** or **K**
-- Button on the main menu
+- Button on the main menu bottom bar
 
 ### Tools
 
@@ -29,7 +30,7 @@ A clean, modern, **draggable** and **hideable** admin panel for Geometry Dash.
 
 ## How to use
 
-1. Open the panel with **F8**, **K**, or the cyan button on the main menu
+1. Open the panel with the cyan button on the main menu
 2. Drag it around by the title bar
 3. Click **Hide** to minimize it
 4. A floating **K** button will appear — drag it and click it to reopen
