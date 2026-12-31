@@ -2,15 +2,34 @@
 
 A clean, modern **draggable** & **hideable** admin panel for Geometry Dash (Geode).
 
-**Targets:** Geode **v6.0.0+** · Geometry Dash **2.2091**
+**Targets:** Geode **6.0.0+** · Geometry Dash **2.2091**
+
+---
+
+## Download / Install
+
+### [Download latest release (Android)](https://github.com/WhatsThatCyan/Kold/releases/latest)
+
+Direct release page: **https://github.com/WhatsThatCyan/Kold/releases/tag/v1.0.0-android**
+
+1. Open the release page (must be logged into GitHub if the repo is private)
+2. Under **Assets**, click **`whatsthatcyan.kold.geode`**
+3. Install into Geometry Dash with Geode:
+   - Drag the `.geode` onto the game window, **or**
+   - Put it in your Geode **mods** folder
+4. Open the **Geode** menu → enable **Kold Admin Panel**
+
+**Android / Chromebook:** use the Android release asset.  
+**Windows:** build from Actions or ask for a Windows release asset.
+
+---
 
 ## Features
 
 - Fully **draggable** panel (drag from the title bar)
 - **Hide** the panel → floating **K** button appears (also draggable)
 - Click the K button to reopen the panel
-- Hotkeys: **F8** or **K**
-- Button on the main menu bottom bar
+- Cyan button on the main menu bottom bar
 
 ### Tools
 
@@ -27,27 +46,27 @@ A clean, modern **draggable** & **hideable** admin panel for Geometry Dash (Geod
 - ✅ **Hitboxes** — draws player collision boxes
 - ✅ **FPS Counter** — live overlay in the top-right
 
-## Building
+## Controls
 
-1. Install [Geode CLI](https://docs.geode-sdk.org/getting-started/install)
-2. Make sure `GEODE_SDK` points to a **Geode v6** SDK
+| Action | How |
+|--------|-----|
+| Open / Close panel | Cyan button on main menu bottom bar |
+| Hide panel | Click **Hide** |
+| Show again | Click the floating **K** button |
+| Move panel | Drag the title bar |
+| Move K button | Drag the K button |
+
+## Building from source
+
+1. Install [Geode CLI](https://docs.geode-sdk.org/getting-started/geode-cli/)
+2. Point `GEODE_SDK` at a Geode 6 SDK
 3. Run:
 
 ```bash
 geode build
 ```
 
-The `.geode` file will be in the build output. Drag it into Geometry Dash (with Geode installed) or put it in your mods folder.
-
-## Controls
-
-| Action | How |
-|--------|-----|
-| Open / Close panel | **F8** or **K**, or cyan button on main menu |
-| Hide panel | Click **Hide** |
-| Show again | Click the floating **K** button |
-| Move panel | Drag the title bar |
-| Move K button | Drag the K button |
+Or use **GitHub Actions** on this repo (Android build + release).
 
 ## License
 
