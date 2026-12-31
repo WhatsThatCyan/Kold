@@ -1,7 +1,7 @@
 # Changelog
 
 ## v1.0.0
-- Initial release for **Geode v6** + **Geometry Dash 2.2091**
+- Initial release for **Geode 6** + **Geometry Dash 2.2091**
 - Draggable admin panel
 - Floating draggable **K** button when hidden
 - **Noclip** (real hook on `destroyPlayer`)
@@ -10,4 +10,5 @@
 - **FPS counter** overlay
 - Copy Level ID / Restart Level
 - Open Geode from the panel
-- Hotkeys: F8 or K
+- Main menu cyan open button
+- Android64 build published on GitHub Releases
