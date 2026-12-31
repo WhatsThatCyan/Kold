@@ -6,20 +6,53 @@ on:
     branches:
       - "**"
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    name: Windows
-    runs-on: windows-latest
+    name: Android64
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
 
-      - name: Upload .geode
+      - name: Find .geode
+        id: find
+        shell: bash
+        run: |
+          FILE=$(find . -name "*.geode" | head -n 1)
+          echo "Found: $FILE"
+          echo "path=$FILE" >> $GITHUB_OUTPUT
+          ls -la "$FILE"
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: Build Output
-          path: |
-            **/*.geode
+          path: ${{ steps.find.outputs.path }}
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-android
+          name: Kold Admin Panel v1.0.0 (Android)
+          body: |
+            **Kold Admin Panel** for Geometry Dash (Android / Geode 6 / GD 2.2091)
+
+            ### Install
+            1. Download `whatsthatcyan.kold.geode`
+            2. Put it in your Geode mods folder, or drag into GD with Geode
+            3. Enable **Kold Admin Panel** in the Geode menu
+
+            Open the panel with the cyan button on the main menu bottom bar.
+          files: ${{ steps.find.outputs.path }}
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
